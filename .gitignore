@@ -5,11 +5,9 @@ __pycache__/
 .DS_Store
 .env
 data/
-example.csv
-results/*.joblib
-results/train.csv
-results/test.csv
-results/features_*.csv
-results/*predictions.csv
-results/example_result.csv
 data.zip
+*.joblib
+*.csv
+!demo_synthetic.csv
+!results/cv.csv
+!results/metrics.csv
