@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профиль активности</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><nav>
+<a href="/" class="brand"><svg viewBox="0 0 42 39" width="38" aria-hidden="true"><path d="M3 21h7l5-13 8 24 6-16 4 5h6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Профиль активности</a>
+<div><a href="/" {{ 'aria-current=page' if home }}>О проекте</a>
+<a href="/predict" {{ 'aria-current=page' if not home }}>Получить прогноз</a></div>
+</nav></header>
+<main>
+{% if home %}
+<section class="hero">
+<div>
+<div class="eyebrow">ДАННЫЕ АКСЕЛЕРОМЕТРОВ</div>
+<h1>Как распознать<br>движение человека</h1>
+<p>Загрузите показания четырёх датчиков. Для каждой записи вы получите один ответ — ходьба, спуск по лестнице, вождение или другая активность.</p>
+<a class="button" href="/predict">Получить прогноз <span>→</span></a>
+</div>
+<div class="model">
+<h2>{{ meta.model }}</h2>
+<p>{{ method }}</p>
+<div class="stats"><div><strong>{{ '%.3f'|format(meta.metrics.F1_macro) }}</strong>Macro-F1</div>
+<div><strong>{{ '%.1f'|format(100*meta.metrics.accuracy) }}%</strong>Верных ответов</div></div>
+<small>Тест на {{ meta.test }} записях шести новых участников</small>
+</div></section>
+<aside><h2>Что измеряли</h2><p>В учебной выборке 32 человека. Датчики на левом запястье, левом бедре и обеих лодыжках измеряли ускорение по трём осям. Модель использует только эти 12 показаний. Подъём по лестнице исключён из обучения.</p></aside>
+{% else %}
+<section id="formView">
+<div class="eyebrow">ПРОГНОЗ ПО CSV</div>
+<h1>Загрузите измерения</h1>
+<p>Одна строка соответствует наблюдению в один момент времени.</p>
+<div class="columns">
+<form id="upload" enctype="multipart/form-data" method="post">
+<label class="drop" id="drop">
+<input type="file" name="file" accept=".csv,text/csv" required>
+<span class="icon" aria-hidden="true">↑</span><strong id="filename">Выберите файл или перетащите сюда</strong>
+<small id="status">CSV в кодировке UTF-8, до 5 МБ</small>
+</label>
+<button class="button" type="submit" disabled>Сформировать заключение <span>→</span></button>
+<div role="alert" id="error"></div>
+</form>
+<article><h2>Что должно быть в файле</h2>
+<p>Укажите код участника <code>subj_id</code> и ускорения в g. Дробные числа пишите через точку.</p>
+<code class="list">{% for row in axes|batch(3) %}{{ row|join('   ') }}<br>{% endfor %}</code>
+<a class="link" href="/example.csv" download>Скачать пример CSV ↓</a></article>
+</div>
+</section>
+<section id="result" hidden>
+<div class="eyebrow">ЗАКЛЮЧЕНИЕ</div>
+<h1>Прогноз по измерениям</h1>
+<p id="total" aria-live="polite"></p>
+<div class="columns">
+<div><h2 class="fileTitle">predictions.csv</h2>
+<div class="table"><table><thead><tr><th>subj_id</th><th>predict</th></tr></thead><tbody></tbody></table></div></div>
+<article><h2>Как читать результат</h2>
+<p>Код участника и порядок строк сохранены. Повтор кода означает ещё одно измерение того же человека.</p>
+<div class="legend">walking · ходьба<br>descending stairs · спуск<br>driving · вождение<br>non-study activity · прочее</div>
+<a id="download" class="button" download="predictions.csv">Скачать CSV <span>↓</span></a>
+<a class="link" href="/predict">Загрузить другой файл</a></article>
+</div></section>
+<script src="{{ url_for('static',filename='form.js') }}"></script>
+{% endif %}
+</main>
+<footer>Учебная модель <span>Данные обрабатываются на этом компьютере</span></footer>
+</body></html>

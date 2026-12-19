@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#142d46;font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #dfe6ef}nav,main,footer{max-width:1160px;margin:auto;padding:0 40px}
+nav,.brand,nav div,.stats,footer{display:flex;align-items:center;justify-content:space-between}
+nav{height:74px}nav div{gap:34px;height:100%}a{text-decoration:none;color:inherit}nav div a{height:100%;display:flex;align-items:center;border-bottom:3px solid transparent;font-size:16px}
+nav a:hover,nav a[aria-current]{color:#056e66;border-color:#058578}.brand{gap:10px;font-size:21px;font-weight:720;letter-spacing:-.6px}.brand svg{color:#00867d}
+main{padding-top:48px;padding-bottom:38px}h1,h2,p{margin:0}h1{font-size:clamp(35px,4.2vw,54px);line-height:1.08;letter-spacing:-1.9px;margin:12px 0 16px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.45px}p{color:#486078;max-width:64ch}small{font-size:14px}
+.eyebrow{font-size:13px;font-weight:720;color:#007467;letter-spacing:1.8px}
+.hero,.columns{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
+.hero{padding:10px 0 40px}.hero p{font-size:19px}.button{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:12px 23px;color:white;background:#06776e;border:none;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;margin-top:24px;min-height:50px}
+.button span{font-size:23px;line-height:1}.button:hover{background:#055850}.button:disabled{background:#d7e1eb;color:#577085;cursor:default}
+.model{background:#12304c;padding:33px 34px;border-radius:18px;color:#fff}.model h2{color:#7ee7d6;font-size:29px}.model p{color:#e1ebf4;margin-top:12px;font-size:17px}
+.stats{border-top:1px solid #466079;margin:20px auto 14px;padding-top:15px;justify-content:flex-start;gap:55px;font-size:15px}
+.stats strong{font-size:34px;display:block;font-variant-numeric:tabular-nums;letter-spacing:-1px}.model small{color:#bfd2e3}
+aside{display:grid;grid-template-columns:1fr 3.8fr;gap:30px;border-top:1px solid #d5e0ed;padding-top:25px}aside p{max-width:100%}
+footer{padding-top:18px;padding-bottom:25px;color:#577085;font-size:14px;border-top:1px solid #dfe6ef}
+.columns{grid-template-columns:1.4fr 1fr;align-items:start;margin-top:30px;gap:55px}
+.drop{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:2px dashed #9eb4cb;background:#fff;border-radius:14px;height:212px;text-align:center;padding:18px;overflow-wrap:anywhere}
+.drop:focus-within,.drop:hover,.drop.ready{border-color:#098679;background:#effbf9}.drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.icon{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#dbf3ee;color:#006e63;font-size:30px;margin-bottom:8px}.drop small{color:#526a80}
+#upload button{width:100%;margin-top:16px}#error{color:#9e291c;margin-top:10px}article p{margin:12px 0 15px}
+code,.fileTitle,td{font:16px/1.5 ui-monospace,Menlo,monospace}.list,.legend{display:block;white-space:pre;line-height:1.7;color:#284b69}
+.link{display:block;width:fit-content;color:#007467;font-weight:600;font-size:16px;margin-top:17px;text-decoration:underline;text-underline-offset:4px}
+.fileTitle{color:#28628a;margin-bottom:9px}.table{max-height:335px;overflow:auto;background:white;border:1px solid #dfe6ef;border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:6px 18px;font-size:15px;border-bottom:1px solid #e6ecf5}th{position:sticky;top:0;background:#e1ebf3;font-weight:650}td:last-child{color:#01685f}
+#result .columns{margin-top:20px}#result .button{margin-top:17px}#result .link{margin-top:12px}
+@media(max-width:850px){.hero,.columns,aside{grid-template-columns:1fr;gap:28px}nav,main,footer{padding-left:22px;padding-right:22px}nav{height:auto;align-items:start;padding-top:10px;flex-direction:column;gap:12px}nav div a{padding-bottom:10px}footer{align-items:start;gap:8px;flex-direction:column}main{padding-top:30px}.model{padding:24px}.stats{gap:25px}}

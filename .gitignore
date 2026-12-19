@@ -4,9 +4,12 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .env
-data/data.csv
-data/data_prep.csv
-data/labels (1).csv
+data/
+example.csv
+results/*.joblib
 results/train.csv
 results/test.csv
-results/predictions.csv
+results/features_*.csv
+results/*predictions.csv
+results/example_result.csv
+data.zip
